@@ -1,3 +1,8 @@
+"""
+Add counts measured under different SourceExtractor parameter choices to 
+a fiducial set of counts catalogues.
+"""
+
 import h5py
 import numpy as np
 
@@ -55,7 +60,7 @@ with h5py.File(config.variations_path, 'a') as f, h5py.File(config.info_path, 'r
 
                     with h5py.File(survey_path, 'r') as phot_cat:
 
-                        # Check if this band is avilable. If not move on to next.
+                        # Check if this band is available. If not move on to next.
                         instrument, filter = band.split('/')
                         if f'photometry/{instrument}' not in phot_cat:
                             continue
@@ -110,7 +115,7 @@ with h5py.File(config.variations_path, 'a') as f, h5py.File(config.info_path, 'r
                     if f'{band}/variations/{param}/{val}/n' in f:
                         del f[f'{band}/variations/{param}/{val}/n']
                     f[f'{band}/variations/{param}/{val}/n'] = log_norm_counts
-                    f[f'{band}/variations/{param}/{val}/n'].attrs['Units'] = '1/deg**2/0.5mag (log10)'
+                    f[f'{band}/variations/{param}/{val}/n'].attrs['Units'] = 'deg^-2 (log10)'
                     f[f'{band}/variations/{param}/{val}/n'].attrs['Description'] = 'Incomplete galaxy counts per unit sky area.'
 
 

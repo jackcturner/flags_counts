@@ -1,3 +1,8 @@
+"""
+Measure the smooth galaxy number counts from a set of EAGLE snapshot 
+photometry.
+"""
+
 import re
 import h5py
 from glob import glob
@@ -113,7 +118,7 @@ for band  in bands:
         values, edges = np.histogram(mag[s], bins=bins)
         values = values.astype(float)
 
-        # Scale to density of souces in simulation volume.
+        # Scale to density of sources in simulation volume.
         z_mag[:, snap] += values / sim_vol.value
 
     # Now for each magnitude bin.

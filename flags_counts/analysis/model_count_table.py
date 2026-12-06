@@ -1,3 +1,8 @@
+"""
+Compute a table of chi-squared values comparing model predictions to 
+observed number counts.
+"""
+
 import h5py
 import numpy as np
 from astropy.table import Table
@@ -35,7 +40,6 @@ with h5py.File(model_catalogue, 'r') as sim_data, h5py.File(obs_catalogue, 'r') 
             if f'{sim}/{band}/N' not in sim_data:
                 continue
 
-            
             centres_obs = obs_data[f'{path}/bin_centres'][:]
             s_ = (centres_obs >= mag_cut[0]) & (centres_obs <= mag_cut[1])
 
@@ -53,7 +57,7 @@ with h5py.File(model_catalogue, 'r') as sim_data, h5py.File(obs_catalogue, 'r') 
             delta = counts_mod - counts_obs
 
             s = (np.isfinite(counts_mod) & (np.isfinite(counts_obs)) & np.isfinite(sigma_l) & 
-                (sigma_l > 0) & np.isfinite(sigma_u) & np.isfinite(sigma_u))
+                (sigma_l > 0) & np.isfinite(sigma_u) & (sigma_u > 0))
 
             # Compute chi2 using the appropriate uncertainty.
             s_neg = s & (delta < 0)

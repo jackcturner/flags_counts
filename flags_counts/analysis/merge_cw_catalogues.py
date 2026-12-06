@@ -1,3 +1,9 @@
+"""
+Merge catalogues created from individual COSMOS-Web tiles into a single 
+master catalogue, removing duplicates based on distance from the 
+image centre.
+"""
+
 import os
 import h5py
 import numpy as np
@@ -74,7 +80,7 @@ def _selection_by_centre(ra1, dec1, ra2, dec2, tolerance_arcsec):
         if idx21[j] != i:
             continue
 
-        # Kepp source closest to the image centre.
+        # Keep source closest to the image centre.
         if sep1[i] <= sep2[j]:
             s2[j] = False
         else:
@@ -146,7 +152,7 @@ def merge_by_centre(file1, file2, output_file, base_group="photometry/JWST", ra_
         for attr_key, attr_value in group1.attrs.items():
             out_base_group.attrs[attr_key] = attr_value
 
-        # Check all of the keys are common and that RA ande DEC exist.
+        # Check all of the keys are common and that RA and DEC exist.
         for subgroup_name in sorted(subgroup_names_1):
             path = f"{base_group}/{subgroup_name}"
             sub1 = f1[path]

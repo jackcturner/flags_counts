@@ -1,3 +1,8 @@
+"""
+Collate IGL and EBL measurements from the literature into a single table 
+for comparison with FLAGS-I.
+"""
+
 from astropy.table import Table
 from flags_counts import config
 
@@ -21,7 +26,6 @@ data.add_row([1.392, 10.17, 0.0720*10.17, 0.0720*10.17, 'EXT', 'Tompkins et al. 
 data.add_row([1.540, 10.49, 0.0145*10.49, 0.0145*10.49, 'EXT', 'Tompkins et al. (2026)', 2])
 
 data.add_row([1.3, 10.9, 0.7, 0.7, 'VHE', 'Baxter et al. (2026)', 1])
-data.add_row([1.3, 10.0, 0.6, 0.6, 'VHE', 'Baxter et al. (2026)', 1])
 
 data.add_row([1.35, 10.9, 1.3, 1.3, 'VHE', 'Gréaux et al. (2024)', 2])
 data.add_row([3.04, 7.9, 0.9, 0.9, 'VHE', 'Gréaux et al. (2024)', 2])
@@ -58,12 +62,8 @@ data.add_row([2.12, 10.0, 0.8, 2.8, 'IGL', 'Keenan et al. (2010)', 6])
 
 data.add_row([3.6, 9.0, 0.9, 1.7, 'EXT', 'Levenson \& Wright (2008)', 7])
 
-data.add_row([0.81, 9.3, 1.6, 1.6, 'EXT', 'Totani et al. (2001)', 8])
-data.add_row([1.25, 11.5, 1.3, 1.3, 'EXT', 'Totani et al. (2001)', 8])
-data.add_row([2.2, 9.0, 1.2, 1.2, 'EXT', 'Totani et al. (2001)', 8])
-
-data.add_row([1.10, 9.7, 1.9, 3, 'IGL', 'Madau \& Pozzetti (2000)', 9])
-data.add_row([2.2, 7.9, 1.2, 2.0, 'IGL', 'Madau \& Pozzetti (2000)', 9])
+data.add_row([1.10, 9.7, 1.9, 3, 'IGL', 'Madau \& Pozzetti (2000)', 8])
+data.add_row([2.2, 7.9, 1.2, 2.0, 'IGL', 'Madau \& Pozzetti (2000)', 8])
 
 # Save to fits file.
-data.write(f'{config.data_dir}/ebl_measurements_v2610.fits', overwrite=True, format='ascii.ecsv')
+data.write(f'{config.data_dir}/ebl_measurements.fits', overwrite=True, format='ascii.ecsv')

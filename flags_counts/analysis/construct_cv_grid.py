@@ -1,3 +1,9 @@
+"""
+Construct a grid of cosmic variance as a function of magnitude and area.
+Requires the different realisations of the SCSAM lightcones available 
+on FlatHUB.
+"""
+
 import gc
 import numpy as np
 from scipy.optimize import minimize
@@ -92,7 +98,7 @@ centres = (bins[1:] + bins[:-1])/2
 # The areas within which to compute the CV.
 areas = np.linspace(0.002, 0.07, 100)
 
-# The realisations and fields to use. Former are stored in seperate 
+# The realisations and fields to use. Former are stored in separate 
 # files, each contains multiple fields.
 realisations = np.arange(0,8)
 fields = [3, 4]

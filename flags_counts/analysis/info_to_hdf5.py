@@ -1,10 +1,16 @@
+"""
+Convert survey information stored in a FITS file to an HDF5 file.
+The public info file is already converted.
+"""
+
 from astropy.table import Table
 import h5py
 
 from flags_counts import config
 
 bands = [band.split('.')[-1].lower() for band in config.flags_bands]
-surveys = config.surveys + config.panoramic_fields
+panoramic_surveys = [f'panoramic_{field}' for field in config.panoramic_fields]
+surveys = config.surveys + panoramic_surveys
 
 bins = config.bins
 centres = (bins[:-1] + bins[1:]) / 2
@@ -44,7 +50,7 @@ with h5py.File(config.info_path, 'w') as f:
             cu = []
             for cen in centres:
                 cl.append(data[s][f'cl_{cen}'].item())
-                cu.append(data[s][f'c_{cen}'].item())
+                c.append(data[s][f'c_{cen}'].item())
                 cu.append(data[s][f'cu_{cen}'].item())
 
             f[f'{path}/completeness'] = c
@@ -59,7 +65,7 @@ with h5py.File(config.info_path, 'w') as f:
 
             # Find the 80% completeness limit.
             mag_limit = 10000
-            for i, val in enumerate(cl):
+            for i, val in enumerate(c):
                 if val < 0.8:
                     mag_limit = min(centres[i], mag_limit)
 

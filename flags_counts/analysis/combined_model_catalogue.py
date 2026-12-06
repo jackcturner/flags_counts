@@ -1,3 +1,9 @@
+"""
+Measure and combine the number counts and energy densities from different 
+models into a single catalogue. See Section 2.2 in the FLAGS-I paper
+for directions to the original data sources.
+"""
+
 import h5py
 import numpy as np
 from astropy.table import Table
@@ -10,7 +16,7 @@ bins = config.bins
 centres = (bins[1:] + bins[:-1])/2 
 
 # Save to the catalogue, or just see the plot?
-save = False
+save = True
 
 cat_path = config.model_path
 
@@ -32,6 +38,8 @@ with h5py.File(cat_path, 'a') as f:
         if 'JAGUAR/centres' in f:
             del f['JAGUAR/centres']
         f['JAGUAR/centres'] = centres
+
+    f['JAGUAR'].attrs['Reference'] = 'arXiv:1802.05272'
 
     # Read the model data.
     data = Table.read(f'{config.data_dir}/sim/gds_jaguar.fits')
@@ -55,11 +63,11 @@ with h5py.File(cat_path, 'a') as f:
                 del f[path]
                 
             f[f'{path}/N'] = np.log10(values)
-            f[f'{path}/N'].attrs['Units'] = '1/deg**2/0.5mag (log10)'
+            f[f'{path}/N'].attrs['Units'] = 'deg^-2 (log10)'
             f[f'{path}/N'].attrs['Description'] = 'Counts per unit sky area.'
 
             f[f'{path}/E'] = energies
-            f[f'{path}/E'].attrs['Units'] = 'W/Hz/m2/deg2/0.5mag (log10)'
+            f[f'{path}/E'].attrs['Units'] = 'W Hz^-1 m^-2 deg^-2 (log10)'
             f[f'{path}/E'].attrs['Description'] = 'Energies per unit sky area.'
         
         # Plot the counts to check they look reasonable.
@@ -83,6 +91,8 @@ with h5py.File(cat_path, 'a') as f:
             del f['DREaM/centres']
         f['DREaM/centres'] = centres
 
+    f['DREaM'].attrs['Reference'] = 'arXiv:2110.10703'
+
     data = Table.read(f'{config.data_dir}/sim/DREaM_main.fits')
     data = data[np.log10(data['M_gal']) > 6.0]
 
@@ -102,7 +112,7 @@ with h5py.File(cat_path, 'a') as f:
                 del f[path]
 
             f[f'{path}/N'] = np.log10(values)
-            f[f'{path}/N'].attrs['Units'] = '1/deg**2/0.5mag (log10)'
+            f[f'{path}/N'].attrs['Units'] = 'deg^-2 (log10)'
             f[f'{path}/N'].attrs['Description'] = 'Counts per unit sky area.'
 
             f[f'{path}/E'] = energies
@@ -129,6 +139,8 @@ with h5py.File(cat_path, 'a') as f:
             del f['SPRITZ_1/centres']
         f['SPRITZ_1/centres'] = centres
 
+    f['SPRITZ_1'].attrs['Reference'] = 'arXiv:2111.11453'
+
     data = Table.read(f'{config.data_dir}/sim/gds_spritz_1_po-1_2p.fits')
     data = data[data['M'] > 6.0]
 
@@ -148,7 +160,7 @@ with h5py.File(cat_path, 'a') as f:
             if path in f:
                 del f[path]
             f[f'{path}/N'] = np.log10(values)
-            f[f'{path}/N'].attrs['Units'] = '1/deg**2/0.5mag (log10)'
+            f[f'{path}/N'].attrs['Units'] = 'deg^-2 (log10)'
             f[f'{path}/N'].attrs['Description'] = 'Counts per unit sky area.'
 
             f[f'{path}/E'] = energies
@@ -174,6 +186,8 @@ with h5py.File(cat_path, 'a') as f:
         if 'SPRITZ_4/centres' in f:
             del f['SPRITZ_4/centres']
         f['SPRITZ_4/centres'] = centres
+
+    f['SPRITZ_4'].attrs['Reference'] = 'arXiv:2111.11453'
 
     data = Table.read(f'{config.data_dir}/sim/gds_spritz_1_po-4_2p.fits')
     data = data[data['M'] > 6.0]
@@ -222,6 +236,8 @@ with h5py.File(cat_path, 'a') as f:
             del f['GALFORM/centres']
         f['GALFORM/centres'] = centres
 
+    f['GALFORM'].attrs['Reference'] = '	arXiv:1702.02146'
+
     for band in bands:
         data = Table.read(f'{config.data_dir}/sim/galform_{band}_fiducial.csv', 
                           names=['mag', 'eta'])
@@ -246,11 +262,11 @@ with h5py.File(cat_path, 'a') as f:
             if path in f:
                 del f[path]
             f[f'{path}/N'] = logN_per_0p5
-            f[f'{path}/N'].attrs['Units'] = '1/deg**2/0.5mag (log10)'
+            f[f'{path}/N'].attrs['Units'] = 'deg^-2 (log10)'
             f[f'{path}/N'].attrs['Description'] = 'Counts per unit sky area.'
 
             f[f'{path}/E'] = energies
-            f[f'{path}/E'].attrs['Units'] = 'W/Hz/m2/deg2/0.5mag (log10)'
+            f[f'{path}/E'].attrs['Units'] = 'W Hz^-1 m^-2 deg^-2 (log10)'
             f[f'{path}/E'].attrs['Description'] = 'Energies per unit sky area.'
 
         plt.plot(centres, logN_per_0p5, label=band.upper())
@@ -271,6 +287,8 @@ with h5py.File(cat_path, 'a') as f:
         if 'GALFORM_EFB/centres' in f:
             del f['GALFORM_EFB/centres']
         f['GALFORM_EFB/centres'] = centres
+
+    f['GALFORM_EFB'].attrs['Reference'] = 'arXiv:1702.02146'
 
     for band in bands:
         data = Table.read(f'{config.data_dir}/sim/galform_{band}_evolve.csv', names=['mag', 'eta'])
@@ -296,11 +314,11 @@ with h5py.File(cat_path, 'a') as f:
                 del f[path]
                 
             f[f'{path}/N'] = logN_per_0p5
-            f[f'{path}/N'].attrs['Units'] = '1/deg**2/0.5mag (log10)'
+            f[f'{path}/N'].attrs['Units'] = 'deg^-2 (log10)'
             f[f'{path}/N'].attrs['Description'] = 'Counts per unit sky area.'
 
             f[f'{path}/E'] = energies
-            f[f'{path}/E'].attrs['Units'] = 'W/Hz/m2/deg2/0.5mag (log10)'
+            f[f'{path}/E'].attrs['Units'] = 'W Hz^-1 m^-2 deg^-2 (log10)'
             f[f'{path}/E'].attrs['Description'] = 'Energies per unit sky area.'
 
         plt.plot(centres, logN_per_0p5, label=band.upper())
@@ -323,6 +341,8 @@ with h5py.File(cat_path, 'a') as f:
             del f['SCSAM/centres']
         f['SCSAM/centres'] = centres
 
+    f['SCSAM'].attrs['Reference'] = 'arXiv:2206.13521'
+
     data = Table.read(f'{config.data_dir}/sim/sam-jwst-wide.fits')
 
     for band in bands:
@@ -341,11 +361,11 @@ with h5py.File(cat_path, 'a') as f:
                 del f[path]
                 
             f[f'{path}/N'] = np.log10(values)
-            f[f'{path}/N'].attrs['Units'] = '1/deg**2/0.5mag (log10)'
+            f[f'{path}/N'].attrs['Units'] = 'deg^-2 (log10)'
             f[f'{path}/N'].attrs['Description'] = 'Counts per unit sky area.'
 
             f[f'{path}/E'] = energies
-            f[f'{path}/E'].attrs['Units'] = 'W/Hz/m2/deg2/0.5mag (log10)'
+            f[f'{path}/E'].attrs['Units'] = 'W Hz^-1 m^-2 deg^-2 (log10)'
             f[f'{path}/E'].attrs['Description'] = 'Energies per unit sky area.'
 
         plt.plot(centres, np.log10(values), label=band)
@@ -368,6 +388,8 @@ with h5py.File(cat_path, 'a') as f:
             del f['SAGE/centres']
         f['SAGE/centres'] = centres
 
+    f['SAGE'].attrs['Reference'] = 'arXiv:1403.5270'
+
     with h5py.File(f'{config.data_dir}/sim/sage_flags_counts.hdf5', 'r') as data:
 
         for band in bands:
@@ -389,11 +411,11 @@ with h5py.File(cat_path, 'a') as f:
                     del f[path]
 
                 f[f'{path}/N'] = np.log10(values)
-                f[f'{path}/N'].attrs['Units'] = '1/deg**2/0.5mag (log10)'
+                f[f'{path}/N'].attrs['Units'] = 'deg^-2 (log10)'
                 f[f'{path}/N'].attrs['Description'] = 'Counts per unit sky area.'
 
                 f[f'{path}/E'] = energies
-                f[f'{path}/E'].attrs['Units'] = 'W/Hz/m2/deg2/0.5mag (log10)'
+                f[f'{path}/E'].attrs['Units'] = 'W Hz^-1 m^-2 deg^-2 (log10)'
                 f[f'{path}/E'].attrs['Description'] = 'Energies per unit sky area.'
 
             plt.plot(centres, np.log10(values), label=band)
@@ -415,6 +437,8 @@ with h5py.File(cat_path, 'a') as f:
             del f['EAGLE/centres']
         f['EAGLE/centres'] = centres
 
+    f['EAGLE'].attrs['Reference'] = 'arXiv:1407.7040'
+
     data = Table.read(f'{config.data_dir}/sim/EAGLE_bpass_fiducial.fits')
 
     for band in bands:
@@ -431,11 +455,11 @@ with h5py.File(cat_path, 'a') as f:
                 del f[path]
 
             f[f'{path}/N'] = np.log10(values)
-            f[f'{path}/N'].attrs['Units'] = '1/deg**2/0.5mag (log10)'
+            f[f'{path}/N'].attrs['Units'] = 'deg^-2 (log10)'
             f[f'{path}/N'].attrs['Description'] = 'Counts per unit sky area.'
 
             f[f'{path}/E'] = energies
-            f[f'{path}/E'].attrs['Units'] = 'W/Hz/m2/deg2/0.5mag (log10)'
+            f[f'{path}/E'].attrs['Units'] = 'W Hz^-1 m^-2 deg^-2 (log10)'
             f[f'{path}/E'].attrs['Description'] = 'Energies per unit sky area.'
 
         plt.plot(centres, np.log10(values), label=band)
@@ -469,6 +493,8 @@ for name, data_path in variations.items():
                 del f[f'{name}/centres']
             f[f'{name}/centres'] = centres
 
+        f[f'{name}'].attrs['Reference'] = 'arXiv:1407.7040'
+
         data = Table.read(data_path)
 
         for band in bands:
@@ -484,11 +510,11 @@ for name, data_path in variations.items():
                 if path in f:
                     del f[path]
                 f[f'{path}/N'] = np.log10(values)
-                f[f'{path}/N'].attrs['Units'] = '1/deg**2/0.5mag (log10)'
+                f[f'{path}/N'].attrs['Units'] = 'deg^-2 (log10)'
                 f[f'{path}/N'].attrs['Description'] = 'Counts per unit sky area.'
 
                 f[f'{path}/E'] = energies
-                f[f'{path}/E'].attrs['Units'] = 'W/Hz/m2/deg2/0.5mag (log10)'
+                f[f'{path}/E'].attrs['Units'] = 'W Hz^-1 m^-2 deg^-2 (log10)'
                 f[f'{path}/E'].attrs['Description'] = 'Energies per unit sky area.'
 
             plt.plot(centres, np.log10(values), label=band)

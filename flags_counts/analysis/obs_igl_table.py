@@ -1,3 +1,9 @@
+"""
+Compute the IGL from the observed number counts, using a GAM spline to 
+fit and extrapolate. Uncertainties are estimated by resampling the counts
+within their asymmetric uncertainties.
+"""
+
 import h5py
 import numpy as np
 
@@ -21,7 +27,7 @@ lams = np.linspace(0, 500, 500)  # smoothing parameters to test.
 # Number of resamples to use for uncertainty estimation.
 n_resamples = 3000
 
-# Create a row in the EBL table for each band.
+# Create a row in the IGL table for each band.
 with h5py.File(config.counts_path, 'r') as cat:
 
     rows = []
@@ -155,4 +161,4 @@ with h5py.File(config.counts_path, 'r') as cat:
 
 # Save to a table.
 data = Table(rows=rows)
-#data.write(f'{config.data_dir}/obs_ebl_table.fits', overwrite=True)
+data.write(f'{config.data_dir}/flags_igl_table.fits', overwrite=True)

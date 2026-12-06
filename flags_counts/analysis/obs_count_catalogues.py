@@ -1,3 +1,8 @@
+"""
+Measure the number counts and energy galaxies per unit sky area by
+combining the photometry from all available surveys.
+"""
+
 import h5py
 import numpy as np
 
@@ -22,6 +27,7 @@ grid = np.load(config.cv_grid_path)
 
 # The number of resampling iterations used to estimate Eddington bias.
 resample = 3000
+rng = np.random.default_rng(config.random_seed)
 
 with h5py.File(config.counts_path, 'w') as out_cat, h5py.File(config.info_path, 'r') as info:
 
@@ -44,7 +50,7 @@ with h5py.File(config.counts_path, 'w') as out_cat, h5py.File(config.info_path, 
 
             with h5py.File(catalogue, 'r') as phot_cat:
 
-                # Check if this band is avilable. If not move on to next.
+                # Check if this band is available. If not move on to next.
                 instrument, filter = band.split('/')
                 if f'photometry/{instrument}' not in phot_cat:
                     continue
@@ -99,7 +105,7 @@ with h5py.File(config.counts_path, 'w') as out_cat, h5py.File(config.info_path, 
             # uncertainties.
             for idx in np.arange(resample):
 
-                res = np.random.normal(flux, err)
+                res = rng.normal(flux, err)
                 res_mag = -2.5 * np.log10(res/1e9) + 8.90
 
                 res_values, _ = np.histogram(res_mag, bins=bins)

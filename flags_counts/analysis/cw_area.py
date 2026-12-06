@@ -1,3 +1,8 @@
+"""
+Compute the exact unmasked area of COSMOS-Web by loading tiles in a
+rolling window and counting pixels.
+"""
+
 import numpy as np
 from astropy.io import fits
 from astropy.wcs import WCS
@@ -27,6 +32,9 @@ def calculate_total_area(image_paths, mask_paths, pixel_area, roll_window=4):
     total_area (float)
         The total area covered by the images in square arcseconds.
     """
+
+    if roll_window < 1:
+        raise ValueError("roll_window must be at least 1.")
 
     rolling_coords = {}
     total_area = 0
@@ -61,16 +69,15 @@ def calculate_total_area(image_paths, mask_paths, pixel_area, roll_window=4):
             old_coords = rolling_coords.pop(oldest_tile_idx)
             
             # Calculate the unique area contribution of the oldest tile
-            unique_contribution = old_coords - set.union(*rolling_coords.values())
+            unique_contribution = old_coords - set().union(*rolling_coords.values())
             total_area += len(unique_contribution) * pixel_area
 
             print(f"Removed tile {oldest_tile_idx + 1}: {len(unique_contribution)} unique pixels contributed.")
 
     # Finalise by adding contributions from remaining tiles in memory.
-    for tile_idx, remaining_coords in rolling_coords.items():
-        unique_contribution = remaining_coords - set.union(*(rolling_coords[t] for t in rolling_coords if t != tile_idx))
-        total_area += len(unique_contribution) * pixel_area
-        print(f"Finalising tile {tile_idx + 1}: {len(unique_contribution)} unique pixels contributed.")
+    remaining_coords = set().union(*rolling_coords.values())
+    total_area += len(remaining_coords) * pixel_area
+    print(f"Finalising remaining tiles: {len(remaining_coords)} unique pixels contributed.")
 
     return total_area
 
