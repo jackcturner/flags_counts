@@ -1,3 +1,7 @@
+"""
+Example script for removing sky background from a set of survey images.
+"""
+
 import os
 import sys
 
@@ -30,7 +34,7 @@ def run_background(survey, reduction, bands):
     else:
         back_config = f'{config.data_dir}/config_files/40mas_Background_config.yml'
 
-    # Initalise the background subtraction object.
+    # Initialise the background subtraction object.
     bkg_run = Background(back_config)
 
     # Get paths to science, weight and output image.
@@ -55,7 +59,6 @@ def run_background(survey, reduction, bands):
 
     print('Running merged backgrounds...')
 
-    merged_name = f'{survey_path}/{merged_name}'
     bkg_run.merged_background(
         sci, backsub_imgs, WCS_filter=0, suffix='merged', merged_name=merged_name)
 

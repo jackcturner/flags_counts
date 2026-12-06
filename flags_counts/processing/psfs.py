@@ -1,3 +1,8 @@
+"""
+Example script for measuring empirical PSFs from a set of survey images 
+and performing matched filter convolution if required.
+"""
+
 import sys
 
 from crest.imaging import PSF
@@ -33,14 +38,14 @@ def run_psf(survey, reduction, bands, target, convolve=False):
     else:
         psf_config = f'{config.data_dir}/config_files/40mas_PSF_config.yml'
 
-    # Initalise the PSF object and get the image paths.
+    # Initialise the PSF object and get the image paths.
     psf_run = PSF(psf_config)
 
     # If using ST PSFs, add them to the object directly.
     if use_webb:
 
         for band, img in sci_imgs.items():
-            psf_run.PSFs[band] = f'{base_path}/psfs/stpsfs/stpsf_{band.upper()}_{scale * 1000:.0f}mas.fits'
+            psf_run.PSFs[band] = f'{base_path}/stpsfs/stpsf_{band.upper()}_{scale * 1000:.0f}mas.fits'
 
             bkgsub = img.replace("_sci.fits", f"_sci_merged.fits")
             err = img.replace("_sci.fits", f"_err.fits")

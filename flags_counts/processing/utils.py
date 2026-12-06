@@ -68,8 +68,8 @@ def _process_survey(survey, reduction, bands, base_path):
             raise RuntimeError(f'Found multiple science images for {band}')
 
     # The name of the merged source mask.
-    merged_name = f'{survey_path}/images/{merged_name}'
+    merged_name = f'{survey_path}/images/{survey}_{reduction}_nircam_mask.fits'
     if survey == 'gds':
-        merged_name = '/mnt/lustre/users/astro/jt458/gds/internal/gds_internal_source_ngdeep_origins_mask.fits'
+        merged_name = f'{survey_path}/gds_internal_source_ngdeep_origins_mask.fits'
 
     return survey_path, sci_imgs, merged_name, use_webb, scale

@@ -1,3 +1,8 @@
+"""
+Example script constructing galaxy catalogues from a set of 
+survey images.
+"""
+
 import os
 import sys
 import h5py
@@ -42,7 +47,7 @@ def make_catalogues(survey, reduction, bands, sex_path='sex'):
     else:
         sex_config = f'{config.data_dir}/config_files/40mas_sextractor_config.yml'
 
-    # Initalise the SExtractor object.
+    # Initialise the SExtractor object.
     se_run = SourceExtractor(sex_config, sex_path)
 
     # The desired outputs.

@@ -1,3 +1,8 @@
+"""
+Example script for measuring the science area, depth and magnitude 
+dependent completeness for a set of survey images.
+"""
+
 import os
 import sys
 from glob import glob
@@ -117,7 +122,7 @@ def get_info(survey, reduction, bands, app_radius, bins,
         # Compute the total unmasked area.
         with fits.open(err) as err_img:
 
-            # For depth approximation (masking surces)
+            # For depth approximation (masking sources)
             with fits.open(merged_name) as source_mask:
                 unmasked = (np.isfinite(err_img[0].data)) & (source_mask[0].data == 0)
                 unmasked_area = np.sum(unmasked)*pixel_area
@@ -160,7 +165,7 @@ def get_info(survey, reduction, bands, app_radius, bins,
             min_sources=min_sources, density=density, offset=offset, flux_limits=flux_limits, 
             min_sn=min_sn, n_workers=n_workers, outdir=f'{survey_path}/intermidiates')
 
-        # Add this info to the survey info table and interatively save.
+        # Add this info to the survey info table and iteratively save.
         i = 0
         while i < len(comp):
             info.append(err[i][0][0])
@@ -204,7 +209,7 @@ bins = config.bins
 
 # Set some parameters.
 
-app_radius = 0.15  # aperture redius in arcseconds for depth measurement.
+app_radius = 0.15  # aperture radius in arcseconds for depth measurement.
 
 min_sources=1500  # minimum number of sources from which to estimate completeness.
 density=1000000  # place one source per this many unmasked pixels.
@@ -215,5 +220,6 @@ n_workers=5  # number of workers to use for parallel processing.
 
 sex_path = '/sextractor/src/sex'  
 
-get_info(field, reduction, flags_bands, app_radius, bins, 
-         min_sources, density, offset, flux_limits, min_sn, n_workers, sex_path=sex_path)
+get_info(field, reduction, flags_bands, app_radius, bins, offset, 
+         min_sources, density, flux_limits, min_sn, n_workers, 
+         sex_path=sex_path)

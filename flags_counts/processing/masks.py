@@ -1,3 +1,8 @@
+"""
+Example script for constructing star and edge masks for a set of 
+survey images.
+"""
+
 import sys
 import numpy as np
 from astropy.io import fits
