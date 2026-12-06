@@ -43,7 +43,7 @@ with h5py.File(config.variations_path, 'r') as cat:
         
             ax[p, i].axhline(0, color='black', zorder=0)
             ax[p, i].fill_between(centres[s], -cat[f'{path}/n_l'][:][s], cat[f'{path}/n_u'][:][s], 
-                                  color='grey', alpha=0.2, zorder=500, linewidth=0)
+                                  zorder=0, facecolor='0.9', edgecolor='none', linewidth=0)
 
             # For each variation of the parameter.
             vars = list(cat[f'{band}/variations/{param}'].keys())

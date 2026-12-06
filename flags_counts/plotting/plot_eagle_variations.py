@@ -15,8 +15,8 @@ obs_catalogue = config.counts_path
 model_catalogue = config.model_path
 
 # Available variations and how to plot them.
-sps_vars = {'BPASS (fiducial)': 'EAGLE', 'FSPS': 'EAGLE_FSPS', 
-                  'BC03': 'EAGLE_BC03', 'M13': 'EAGLE_M13'}
+sps_vars = {'BPASS (fiducial)': 'EAGLE', 'FSPS': 'FSPS', 
+                  'BC03': 'BC03', 'M13': 'M13'}
 styles = ['--', '-.', ':', '-']
 
 # Ensure fiducial BPASS matches its original colour.
@@ -47,7 +47,8 @@ for i, band in enumerate(bands):
         counts = cat[f'{path}/N'][:]
 
         ax[i].axhline(0, color='black', linestyle='--', alpha=0.5)
-        ax[i].fill_between(centres, -cat[f'{path}/N_l'][:], cat[f'{path}/N_u'][:], color='gray', alpha=0.5)
+        ax[i].fill_between(centres, -cat[f'{path}/N_l'][:], cat[f'{path}/N_u'][:], 
+                           facecolor='0.9', edgecolor='none', linewidth=0)
 
     # Plot the ratio of each model variation to the fiducial counts.
     with h5py.File(model_catalogue, 'r') as sim_data:

@@ -38,7 +38,7 @@ for i, band in enumerate(bands):
 
         ax[i].axhline(0, color='black', linestyle='--', alpha=0.5)
         ax[i].fill_between(centres, -cat[f'{path}/N_l'][:], cat[f'{path}/N_u'][:], 
-                           color='gray', alpha=0.5)
+                           facecolor='0.9', edgecolor='none', linewidth=0)
 
     with h5py.File(model_catalogue, 'r') as sim_data:
 
