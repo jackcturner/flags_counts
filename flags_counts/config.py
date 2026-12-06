@@ -14,13 +14,15 @@ data_dir = Path(__file__).parent.parent / "data"
 plots_dir = Path(__file__).parent.parent / "plots"
 
 info_path = f'{data_dir}/flags_internal_info.hdf5'
-counts_path = f'{data_dir}/flags_galaxy_counts_v0306.hdf5'
-variations_path = f'{data_dir}/flags_galaxy_counts_nopano_v0506.hdf5'
-model_path = f'{data_dir}/model_counts_v0706.hdf5'
+counts_path = f'{data_dir}/flags_galaxy_counts.hdf5'
+
+variations_path = f'{data_dir}/flags_galaxy_counts_nopano.hdf5'
+model_path = f'{data_dir}/model_counts.hdf5'
+
 cv_grid_path = f'{data_dir}/cv_grid.npy'
 
 # Whether to save plots.
-save = False
+save = True
 
 # The magnitude bins to use for the counts.
 bins = np.arange(start=9.75, stop=32.25, step=0.5)

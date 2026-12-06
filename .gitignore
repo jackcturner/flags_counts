@@ -1,8 +1,8 @@
 # custom
 FC/
 *.DS_Store
-data/
-plots/
+tests.ipynb
+data
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
