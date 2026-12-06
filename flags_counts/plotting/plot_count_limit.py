@@ -16,7 +16,7 @@ sims_all = config.sims
 cmap = plt.get_cmap('cmr.tropical')
 
 # Set up the plot.
-fig, ax = plt.subplots(figsize=(3.78, 3.25))
+fig, ax = plt.subplots(figsize=(3.78, 3.5))
 
 with h5py.File(config.model_path, 'r') as f:
 

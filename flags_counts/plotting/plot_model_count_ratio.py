@@ -19,7 +19,7 @@ styles = ['-', '--', '-.', ':', '-', '--', '-.', ':', '-']
 cmap = plt.get_cmap('cmr.tropical')
 
 # Set up the plot.
-fig, ax = plt.subplots(3, 3, figsize=(15, 12), sharex=True, sharey=True)
+fig, ax = plt.subplots(3, 3, figsize=(15, 13), sharex=True, sharey=True)
 fig.subplots_adjust(wspace=0.0, hspace=0.0)
 ax = ax.flatten()
 
