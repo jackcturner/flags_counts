@@ -1,5 +1,10 @@
+"""
+Construct Figure 6 of FLAGS-I, showing the magnitude dependent cosmic 
+variance for a selection of surveys, and the relative contribution of 
+each uncertainty term to the total counts.
+"""
+
 import h5py
-from matplotlib.pylab import cond
 import numpy as np
 
 import matplotlib.pyplot as plt
@@ -13,7 +18,7 @@ surveys = ['ngdeep', 'sapphires', 'ceers', 'gdn', 'cosmos_web']
 cmap=plt.get_cmap('cmr.ember_r')
 
 # Set up the plot.
-fig, ax = plt.subplots(2,1, figsize = (3.78, 5), sharex=True)
+fig, ax = plt.subplots(2,1, figsize = (3.78, 5.5), sharex=True)
 fig.subplots_adjust(hspace=0.05)
 
 # Plot each error contribution relative to the total counts.
@@ -83,6 +88,6 @@ ax[1].legend(loc=1, fontsize=9)
 ax[0].legend(loc=1, fontsize=9)
 
 if config.save:
-    fig.savefig(f'{config.plots_path}/count_errors.pdf')
-    fig.savefig(f'{config.plots_path}/count_errors.png')
+    fig.savefig(f'{config.plots_dir}/count_errors.pdf')
+    fig.savefig(f'{config.plots_dir}/count_errors.png')
 plt.show()

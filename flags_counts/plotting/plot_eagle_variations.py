@@ -1,3 +1,9 @@
+"""
+Construct Figure A1 of FLAGS-I, showing the difference between the 
+observed counts and those produced by EAGLE when varying the forward 
+modelling assumptions.
+"""
+
 import h5py
 import matplotlib.pyplot as plt
 import cmasher
@@ -8,7 +14,7 @@ bands = config.flags_bands
 obs_catalogue = config.counts_path
 model_catalogue = config.model_path
 
-# Available variations and how to plot them..
+# Available variations and how to plot them.
 sps_vars = {'BPASS (fiducial)': 'EAGLE', 'FSPS': 'EAGLE_FSPS', 
                   'BC03': 'EAGLE_BC03', 'M13': 'EAGLE_M13'}
 styles = ['--', '-.', ':', '-']

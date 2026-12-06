@@ -1,3 +1,8 @@
+"""
+Construct Figure 1 of FLAGS-I, comparing the background RMS in the raw 
+and background subtracted science images.
+"""
+
 import matplotlib.pyplot as plt
 import cmasher
 

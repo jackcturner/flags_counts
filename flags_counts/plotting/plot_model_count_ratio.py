@@ -1,3 +1,8 @@
+"""
+Construct Figure 11 of FLAGS-I, showing the ratio of model to observed 
+counts for each band.
+"""
+
 import h5py
 import matplotlib.pyplot as plt
 import cmasher

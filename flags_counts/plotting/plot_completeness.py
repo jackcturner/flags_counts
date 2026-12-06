@@ -1,3 +1,8 @@
+"""
+Construct Figure 5 of FLAGS-I, showing the magnitude dependent 
+completeness for a selection of surveys.
+"""
+
 import h5py
 import numpy as np
 import matplotlib.pyplot as plt
@@ -41,7 +46,7 @@ with h5py.File(config.info_path, 'r') as f:
         ax.plot(cen, c, label=label, color=colour, alpha=0.8)
         ax.fill_between(cen, c_l, c_u, color=colour, alpha=0.2, linewidth=0)
 
-        # Indicate 5-sgima depth.
+        # Indicate 5-sigma depth.
         depth = -2.5 * np.log10(f[f'{survey}/{band}/depth'][()]/1e9) + 8.90
         ax.axvline(depth, color=colour, linestyle='dotted', alpha=0.5)
 

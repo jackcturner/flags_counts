@@ -1,3 +1,9 @@
+"""
+Construct Figure 15 of FLAGS-I, showing the difference between the 
+fiducial EAGLE counts and those produced when varying the forward 
+modelling assumptions.
+"""
+
 import h5py
 import numpy as np
 

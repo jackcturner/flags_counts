@@ -1,7 +1,12 @@
+"""
+Construct Figure 14 of FLAGS-I, showing the effect of varying the 
+Source Extractor photometry parameters on the observed counts.
+"""
+
 import h5py
+import numpy as np
 import matplotlib.pyplot as plt
 import cmasher
-import numpy as np
 
 from flags_counts import config
 
@@ -14,7 +19,7 @@ cmap = plt.get_cmap('cmr.tropical')
 bands = ['JWST/NIRCam.F115W', 'JWST/NIRCam.F444W']
 
 # Set up the plot.
-fig, ax = plt.subplots(len(params), 2, figsize=(8, 1.6*len(params)), sharey=True, sharex=True)
+fig, ax = plt.subplots(len(params), 2, figsize=(8, 1.7*len(params)), sharey=True, sharex=True)
 fig.subplots_adjust(wspace=0.0, hspace=0.0)
 if len(params) == 1:
     ax = np.array([ax])
@@ -44,7 +49,7 @@ with h5py.File(config.variations_path, 'r') as cat:
             vars = list(cat[f'{band}/variations/{param}'].keys())
             for j, var in enumerate(vars):
 
-                # Plot the ratio where both sets of counts are finite..
+                # Plot the ratio where both sets of counts are finite.
                 path = f'{band}/variations/{param}/{var}'
                 var_counts = cat[f'{path}/n'][:]
 

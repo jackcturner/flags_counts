@@ -1,3 +1,8 @@
+"""
+Construct Figure 7 of FLAGS-I, showing the observed counts and their 
+uncertainties for each band.
+"""
+
 import h5py
 import numpy as np
 from astropy.table import Table

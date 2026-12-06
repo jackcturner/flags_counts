@@ -1,3 +1,9 @@
+"""
+Construct Figure 12 of FLAGS-I, showing the stellar mass, SNe mass loading 
+factors and ejected gas fractions for SAGE and SC-SAM as a function of 
+halo mass.
+"""
+
 import h5py
 import numpy as np
 import matplotlib.pyplot as plt
@@ -106,7 +112,7 @@ def sage_eject_frac(Vvir):
     return meject / (meject + mreheat)
 
 # Set up the plot.
-fig, ax = plt.subplots(3, 1, figsize=(3.78, 10), sharex=True)
+fig, ax = plt.subplots(3, 1, figsize=(3.78, 10.75), sharex=True)
 fig.subplots_adjust(hspace=0.0)
 
 # The halo mass bins to use.

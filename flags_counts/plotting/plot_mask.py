@@ -1,3 +1,8 @@
+"""
+Plot Figure 4 of FLAGS-I, an example masked region from COSMOS-Web, 
+overlain on the S/N image.
+"""
+
 import numpy as np
 
 from astropy.io import fits
@@ -17,7 +22,7 @@ wcs = WCS(hdr)
 
 mask = fits.getdata(f'{survey_path}/cosmos_web_A1_internal_combined_mask.fits')
 
-# Create cutouts at a position that displays the mask well.
+# Create a cutout at a position that displays the mask well.
 x_center = 17200
 y_center = 19600
 side_length = 3000

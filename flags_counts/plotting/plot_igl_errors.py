@@ -1,6 +1,13 @@
+
+"""
+Construct Figure 9 of FLAGS-I, showing the distribution of eIGL values 
+when sampling from each uncertainty component.
+"""
+
 import pickle
 import numpy as np
 import matplotlib.pyplot as plt
+from astropy.table import Table
 
 from flags_counts import config
 from flags_counts.utils import _wav
@@ -17,7 +24,10 @@ samples_path = f'{config.data_dir}/obs/eigl_samples'
 
 # The bands to plot and their median eIGL values.
 bands = ['JWST/NIRCam.F090W', 'JWST/NIRCam.F277W']
-medians = [9.03, 6.92]
+
+flags_table = f'{config.data_dir}/flags_igl_table.fits'
+flags_data = Table.read(flags_table)
+medians = [flags_data[flags_data['band'] == band]['eIGL_p50'][0] for band in bands]
 
 fig, ax = plt.subplots(2, 3, figsize=(8, 5))
 
@@ -33,7 +43,7 @@ for b, band in enumerate(bands):
     max_ = median + (0.3 * median)
     lim = 0.3 * median
 
-    # Bin and plot the samples from each compoent.
+    # Bin and plot the samples from each component.
     for i, component in enumerate(components):
 
         eIGL_samples = pickle.load(
@@ -78,6 +88,6 @@ for b, band in enumerate(bands):
 fig.tight_layout()
 
 if config.save:
-    fig.savefig(f'{config.plots_path}/ebl_errors.png')
-    fig.savefig(f'{config.plots_path}/ebl_errors.pdf')
+    fig.savefig(f'{config.plots_dir}/ebl_errors.png')
+    fig.savefig(f'{config.plots_dir}/ebl_errors.pdf')
 plt.show()

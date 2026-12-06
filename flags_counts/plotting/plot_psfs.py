@@ -1,4 +1,9 @@
-from matplotlib.pylab import cond
+"""
+Construct Figure 2 of FLAGS-I, showing the PSF cutouts, their curve of 
+growth for each band and a comparison between the empirical and 
+simulated PSFs.
+"""
+
 import numpy as np
 from astropy.io import fits
 import matplotlib.pyplot as plt
@@ -6,7 +11,6 @@ import cmasher
 
 from crest.utils import measure_curve_of_growth, Gaussian2D, get_PSF_FWHM
 from flags_counts import config
-
 
 psf_dir = f'{config.data_dir}/surveys/uds/internal/psfs'
 
@@ -36,7 +40,7 @@ ax_h = remaining_h / 2.0
 ax0 = fig.add_axes([left, bottom + ax_h + gap, right - left, ax_h])
 ax1 = fig.add_axes([left, bottom, right - left, ax_h], sharex=ax0)
 
-# Define some convinience functions.
+# Define some convenience functions.
 def extract_cutout(img, size):
     """
     Extract a square cutout from the centre of an image.
@@ -87,7 +91,7 @@ def log_norm_99(cutout):
     norm = plt.matplotlib.colors.LogNorm(vmin=vmin, vmax=vmax, clip=True)
     return norm, vmin
 
-# Create and axis for each cutout.
+# Create an axis for each cutout.
 for i, band in enumerate(cutout_bands):
 
     axc = fig.add_axes([left + i * cutout_w, cutout_y, cutout_w, cutout_h])
@@ -116,7 +120,7 @@ for i, band in enumerate(flags_bands):
     _, cog_e = measure_curve_of_growth(empirical, radii)
     _, cog_s = measure_curve_of_growth(stpsf, radii)
 
-    # Plot emprical COG and ratio of the two.
+    # Plot empirical COG and ratio of the two.
     ax0.plot(radii, cog_e, label=band.upper(), color=cmap(i/len(flags_bands)))
     ax1.plot(radii, cog_s/cog_e, color=cmap(i/len(flags_bands)), label=band.upper())
 

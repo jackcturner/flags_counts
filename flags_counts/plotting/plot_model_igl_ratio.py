@@ -1,15 +1,19 @@
-from astropy.table import Table
-import numpy as np
+"""
+Construct Figure 13 of FLAGS-I, showing the ratio of model to observed 
+IGL for each band.
+"""
+
 import h5py
+import numpy as np
 import matplotlib.pyplot as plt
 import cmasher
 
 from flags_counts import config
 from flags_counts.utils import _wav, _resample_counts
 
-def _ebl_from_counts(mag, log_counts, wav_microns):
+def _igl_from_counts(mag, log_counts, wav_microns):
     """
-    Compute simple EBL from individual magnitude bins.
+    Compute simple IGL from individual magnitude bins.
 
     Arguments
     ---------
@@ -22,15 +26,15 @@ def _ebl_from_counts(mag, log_counts, wav_microns):
     
     Returns
     -------
-    ebl (float)
-        The estimated EBL in nW m^-2 sr^-1.
+    igl (float)
+        The estimated IGL in nW m^-2 sr^-1.
     """
 
     flux_si = 3631e-26 * np.power(10.0, -0.4 * mag)
     igl = np.sum(np.power(10.0, log_counts) * flux_si)
-    ebl = igl * 3282.1 * 1e9 * (3e8 / (wav_microns * 1e-6))
+    igl = igl * 3282.1 * 1e9 * (3e8 / (wav_microns * 1e-6))
 
-    return ebl
+    return igl
 
 seed = config.random_seed
 rng = np.random.default_rng(seed)
@@ -44,7 +48,7 @@ sims = config.sims
 markers = ['o', 's', '^', 'v', 'D', 'p', 'H', 'P', 'X']
 cmap = plt.get_cmap('cmr.tropical')
 
-# Magnitude range over which to compute the EBL.
+# Magnitude range over which to compute the IGL.
 mag_cut = (18, 28.5)
 
 # Set up the plot.
@@ -84,13 +88,13 @@ with h5py.File(obs_catalogue, 'r') as cat:
         for _ in range(n_mc):
 
             # Resample counts within their uncertainties and compute 
-            # the corresponding EBL.
+            # the corresponding IGL.
             counts_resampled = _resample_counts(counts, counts_lo, counts_up, rng)
 
             mag_offset = rng.normal(0, 0.011)
             x_resampled = centres + mag_offset
 
-            samples.append(_ebl_from_counts(x_resampled, counts_resampled, wav))
+            samples.append(_igl_from_counts(x_resampled, counts_resampled, wav))
 
         samples = np.array(samples)
 
@@ -118,7 +122,7 @@ med = np.array(med)
 obs_low = np.array(obs_low)
 obs_high = np.array(obs_high)
 
-# Plot the uncertainty on the observed EBL.
+# Plot the uncertainty on the observed IGL.
 ax.axhline(0, color='grey', linestyle='--', linewidth=1, zorder=0)
 ax.fill_between(wavs, np.log10(obs_low/med), np.log10(obs_high/med), color='gray', alpha=0.5, zorder=0)
 
@@ -140,21 +144,21 @@ with h5py.File(model_catalogue, 'r') as sim_data:
 
             # get the wavelength and observed data.
             wav = _wav(band)
-            obs_ebl = obs_median[band]
+            obs_igl = obs_median[band]
 
-            # Compute model EBL over the same magnitude range.
+            # Compute model IGL over the same magnitude range.
             centres_mod = sim_data[f'{sim}/centres'][:]
             s = (centres_mod >= mag_cut[0]) & (centres_mod <= mag_cut[1])
 
             counts_mod = sim_data[f'{sim}/{band}/N'][s]
             centres_mod = centres_mod[s]
 
-            model_ebl = _ebl_from_counts(centres_mod, counts_mod, wav)
+            model_igl = _igl_from_counts(centres_mod, counts_mod, wav)
 
-            vals.append(np.log10(model_ebl / obs_ebl))
+            vals.append(np.log10(model_igl / obs_igl))
             wavs.append(wav)
 
-        # Plot the EBL ratio for this model.
+        # Plot the IGL ratio for this model.
         label = sim.replace('_', '$_{\\mathrm{') + '}}$' if '_' in sim else sim
         ax.scatter(wavs, vals, label=label, marker=markers[i], color=cmap((i+1)/(len(sims)+1)), s=35, alpha=1)
 
@@ -167,6 +171,6 @@ ax.set_ylabel(r'$\log_{10}(\mathrm{IGL}_{\mathrm{model}} / \mathrm{IGL}_{\mathrm
 ax.legend(ncols=3, loc='upper right', columnspacing=0.75)
 
 if config.save:
-    fig.savefig(f'{config.plots_dir}/model_ebl_ratio.png')
-    fig.savefig(f'{config.plots_dir}/model_ebl_ratio.pdf')
+    fig.savefig(f'{config.plots_dir}/model_igl_ratio.png')
+    fig.savefig(f'{config.plots_dir}/model_igl_ratio.pdf')
 plt.show()

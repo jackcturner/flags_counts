@@ -1,3 +1,8 @@
+"""
+Construct Figure 10 of FLAGS-I, determining and plotting the magnitude 
+limit at which the faint end of the counts diverges from a power-law.
+"""
+
 import h5py
 import numpy as np
 import matplotlib.pyplot as plt
@@ -11,7 +16,7 @@ sims_all = config.sims
 cmap = plt.get_cmap('cmr.tropical')
 
 # Set up the plot.
-fig, ax = plt.subplots(figsize=(3.78, 3.78))
+fig, ax = plt.subplots(figsize=(3.78, 3.25))
 
 with h5py.File(config.model_path, 'r') as f:
 
@@ -58,6 +63,6 @@ ax.set_ylabel(label)
 ax.legend(fontsize=9)
 
 if config.save:
-    fig.savefig(f'{config.plot_path}/faint_limit_fit.png')
-    fig.savefig(f'{config.plot_path}/faint_limit_fit.pdf')
+    fig.savefig(f'{config.plots_dir}/faint_limit_fit.png')
+    fig.savefig(f'{config.plots_dir}/faint_limit_fit.pdf')
 plt.show()
