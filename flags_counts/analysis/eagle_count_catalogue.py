@@ -39,7 +39,7 @@ mass_cut = 1e7
 # The location of the photometry data and appropriate label.
 label = 'bpass_fiducial'
 
-folder_loc=f"{config.data_dir}/sim/Eagle"
+folder_loc=f"{config.data_dir}/sim"
 variation = f'{volume}_bpass-2.2.1-bin_chabrier03-0.1,300.0_cloudy-c23.01-sps'
 phot_loc= f"{folder_loc}/{variation}/PE/REFERENCE/data/"
 

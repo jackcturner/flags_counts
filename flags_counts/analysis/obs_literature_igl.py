@@ -66,4 +66,4 @@ data.add_row([1.10, 9.7, 1.9, 3, 'IGL', 'Madau \& Pozzetti (2000)', 8])
 data.add_row([2.2, 7.9, 1.2, 2.0, 'IGL', 'Madau \& Pozzetti (2000)', 8])
 
 # Save to fits file.
-data.write(f'{config.data_dir}/ebl_measurements.fits', overwrite=True, format='ascii.ecsv')
+data.write(f'{config.data_dir}/literature_igl.fits', overwrite=True, format='ascii.ecsv')

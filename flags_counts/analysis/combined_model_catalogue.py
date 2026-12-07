@@ -474,7 +474,7 @@ plt.show()
 bands = ['F090W', 'F115W', 'F150W', 'F200W', 'F277W', 'F356W', 'F410M', 'F444W']
 
 # Each set of counts is in a different file.
-base_path = f'{config.data_dir}/sim/variations_v1406'
+base_path = f'{config.data_dir}/sim/eagle_variations'
 variations = {'BC03':f'{base_path}/EAGLE_bc03.fits', 'Calzetti':f'{base_path}/EAGLE_bpass_calzetti.fits', 
               'IMF_2p0':f'{base_path}/EAGLE_bpass_imf_2p0.fits', 'IMF_2p7':f'{base_path}/EAGLE_bpass_imf_2p7.fits',
               'LMC':f'{base_path}/EAGLE_bpass_lmc.fits', 'MW':f'{base_path}/EAGLE_bpass_mw.fits',

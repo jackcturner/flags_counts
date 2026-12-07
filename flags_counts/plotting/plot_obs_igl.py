@@ -27,7 +27,7 @@ flags_table = f'{config.data_dir}/flags_igl_table.fits'
 flags_data = Table.read(flags_table)
 
 # The literature measurements.
-obs_table = f'{config.data_dir}/igl_measurements_v1611.fits'
+obs_table = f'{config.data_dir}/literature_igl.fits'
 igl_data = Table.read(obs_table, format='ascii.ecsv')
 
 cmap = plt.get_cmap('cmr.tropical')
