@@ -1,6 +1,6 @@
 # First Light and Assembly of GalaxieS (FLAGS) I: The JWST/NIRCam Number Counts and IGL as Constraints on Galaxy Formation Models
 
-Code used to perform the analysis and construct the plots presented in the FLAGS-I. If you use any of this functionality, please cite the paper at [arXiv:2608.07668](https://arxiv.org/abs/2608.07668). 
+Code used to perform the analysis and construct the plots presented in FLAGS-I. If you use any of this functionality, please cite the paper at [arXiv:2608.07668](https://arxiv.org/abs/2608.07668). 
 
 ## Overview  
 
