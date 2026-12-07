@@ -144,7 +144,7 @@ with h5py.File(f"{config.data_dir}/sim/sage_flags_counts.hdf5", "r") as data:
     sage_loadings = sage_loading(vvir)
 
     plot_binned(ax[1], mvir[s], sage_loadings[s], bins, sage_color, "SAGE (Fiducial SNe)")
-    plot_binned(ax[1], mvir[s], scsam_loadings[s], bins, scsam_color, "SAGE (SC-SAM SNe)" )
+    plot_binned(ax[1], mvir[s], scsam_loadings[s], bins, scsam_color, "SAGE (SCSAM SNe)" )
 
     # Plot the fraction of gas ejected using both prescriptions.
     scsam_eject = scsam_eject_frac(vvir)
@@ -152,7 +152,7 @@ with h5py.File(f"{config.data_dir}/sim/sage_flags_counts.hdf5", "r") as data:
 
     plot_binned(ax[2], mvir[s], sage_eject[s], bins, sage_color, "SAGE (Fiducial SNe)")
 
-    plot_binned(ax[2], mvir[s], scsam_eject[s], bins, scsam_color, "SAGE (SC-SAM SNe)")
+    plot_binned(ax[2], mvir[s], scsam_eject[s], bins, scsam_color, "SAGE (SCSAM SNe)")
 
 # Also plot the stellar-halo mass relation for SC-SAM.
 data = Table.read(f"{config.data_dir}/sim/sam-jwst-wide.fits")
@@ -163,7 +163,7 @@ gal_type = data["gal_type"]
 
 s = (mass > 7.0) & (gal_type == 0) & (mvir > 10.0)
 
-plot_binned(ax[0], mvir[s], mass[s], bins, '#2CA02C', "SC-SAM")
+plot_binned(ax[0], mvir[s], mass[s], bins, '#2CA02C', "SCSAM")
 
 # Tidy up the plot.
 ax[0].set_xlim(10.05, 11.99)
